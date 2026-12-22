@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+web-build/
+builds/
+*.apk
+*.aab
+.env
+.env.local
+android/
+ios/
