@@ -1,4 +1,4 @@
-# GymBro — Plan del proyecto
+# GymBestie — Plan del proyecto
 
 ## Contexto
 El usuario lleva el control del gym en el block de notas del celular:
@@ -9,10 +9,10 @@ Objetivo: app Android nativa, datos solo en el celular, que al abrirla diga **qu
 
 ## Stack
 - **Expo (React Native) + TypeScript**, **expo-router** (tabs), **expo-sqlite** (BD local), **react-native-gifted-charts** (gráficas), **expo-file-system + expo-sharing + expo-document-picker** (respaldo JSON), **expo-notifications / expo-haptics / expo-av** (temporizador).
-- Desarrollo: `npx expo start` + Expo Go, o `npx expo run:android`.
-- APK: `eas build -p android --profile preview` (buildType `apk`).
-- Nombre visible **GymBro**, package `com.gymbro.app`. Carpeta `d:\Development\Personal\gymbro-app`.
-- **Versionado**: `version` (semver) + `android.versionCode` incremental en `app.json`. Cada APK se guarda como `builds/gymbro-vX.Y.Z.apk` (script `npm run build:apk` que compila y renombra); nunca se sobrescriben APKs anteriores. `builds/` ignorada en git.
+- Desarrollo: `npx expo start` + Expo Go en el celular (sin Android Studio); `npm run web` para revisar en el navegador.
+- APK: compilado localmente con **Docker** usando la imagen compartida `android-builder` (la misma de Walley y demás apps): `npm run build:apk` → `build.ps1` + `docker/build.sh` (expo prebuild + Gradle, firmado con `keystore/`).
+- Nombre visible **GymBestie**, package `com.gymbestie.app`. Carpeta `d:\Development\Personal\gymbro-app`.
+- **Versionado**: `version` (semver) + `android.versionCode` incremental en `app.json`. Cada APK se guarda como `builds/gymbestie-vX.Y.Z.apk` (script `npm run build:apk` que compila y renombra); nunca se sobrescriben APKs anteriores. `builds/` ignorada en git.
 
 ## Decisiones
 - **Un usuario por celular**, sin cuentas ni perfiles. Todo local.
@@ -28,7 +28,7 @@ Objetivo: app Android nativa, datos solo en el celular, que al abrirla diga **qu
 - **Sugerir subir peso**: si una máquina tuvo el mismo peso en sus últimas **N sesiones donde aparece** (por defecto N=2, configurable; pueden ser días distintos, ej. lunes y viernes), sugiere subir. Incremento **por máquina**: deducido del historial (menor salto registrado; si no hay, 5 en máquinas y 2.5 en mancuernas/barra), editable.
 - **Temporizador de descanso** tipo temporizador del celular: minutos/segundos libres (ruedas), iniciar/pausar/reiniciar, vibra y suena al terminar, funciona con pantalla bloqueada (notificación), recuerda el último tiempo.
 - **Bisets**: parte del nombre del ejercicio, sin lógica especial.
-- **Apariencia**: sigue el modo claro/oscuro del sistema.
+- **Apariencia**: 4 temas elegibles en Ajustes (01 Dark Energy, 02 Modern Athletic, 03 Minimalist Clean, 04 Power Crimson); por defecto **02 Modern Athletic**. En web la app se muestra centrada con ancho de celular.
 - Fuera de alcance por ahora: series/reps, ficha/foto por máquina, peso corporal/medidas, cardio, sincronización en la nube.
 
 ## Modelo de datos (SQLite)
@@ -64,7 +64,7 @@ Objetivo: app Android nativa, datos solo en el celular, que al abrirla diga **qu
 **Vista previa** antes de guardar: sesiones con fecha (editables), ejercicios detectados, **sugerencias de fusión** por similitud de nombre (el usuario acepta o no) y **sugerencias de corrección** de typos (ej. "Hit trush" → "Hip thrust"), siempre opcionales; el nombre final es el del usuario. La importación no crea el plan semanal.
 
 ### Caso de prueba: block del autor (`docs/notas-block.txt`)
-- Con referencia **Mié 9-dic-2026** → 23 sesiones en 6 semanas, del **Lun 2-nov-2026** al **Mié 9-dic-2026**:
+- Con referencia **Mié 9-dic-2026** → 19 sesiones en 6 semanas, del **Lun 2-nov-2026** al **Mié 9-dic-2026**:
   S1 Lun 2, Mar 3, Vie 6 nov · S2 Mar 10, Mié 11, Jue 12, Vie 13 · S3 Lun 16, Mié 18, Jue 19, Vie 20 · S4 Lun 23, Mar 24, Mié 25 · S5 Lun 30-nov, Mar 1-dic, Jue 3-dic · S6 Mar 8, Mié 9-dic.
 - Fusiones que el autor aceptaría: Pulldown = Pull down; Femoral = Femoral acostado; Remo = Remo con polea; Aplausos = Aplausos con máquina. Separados: Pantorrilla / Pantorrilla máquina / Pantorrilla sentada; Pull down con polea; Femoral sentado; Aplausos con mancuernas; Aplausos de espalda.
 - Progreso esperado: Prensa 70 → 60 → 60 → 70 → 70 → 70 → 75; Sumo 15 → 15 → 12.5 → 17.5 → 20 → 20.
@@ -85,23 +85,23 @@ gymbro-app/
   src/lib/inferDates.ts (+ __tests__)
   src/lib/progression.ts (+ __tests__)                  # regla de subir peso
   src/lib/backup.ts
-  scripts/build-apk.*                                    # compila y guarda builds/gymbro-vX.Y.Z.apk
+  scripts/build-apk.*                                    # compila y guarda builds/gymbestie-vX.Y.Z.apk
   docs/PLAN.md, docs/notas-block.txt
 ```
 
 ## Orden de implementación
-1. Crear el proyecto Expo (plantilla tabs, TypeScript) **dentro de esta carpeta** sin perder `docs/`, `CLAUDE.md` ni `.git` (p. ej. crearlo en una carpeta temporal y mover los archivos aquí). Instalar dependencias. Configurar nombre GymBro y package.
+1. Crear el proyecto Expo (plantilla tabs, TypeScript) **dentro de esta carpeta** sin perder `docs/`, `CLAUDE.md` ni `.git` (p. ej. crearlo en una carpeta temporal y mover los archivos aquí). Instalar dependencias. Configurar nombre GymBestie y package.
 2. Esquema SQLite + migraciones + seed (grupos base y catálogo sugerido).
 3. Onboarding (plan semanal) + pantalla Hoy + Sesión con temporizador (núcleo del uso diario).
 4. Historial y Progreso (gráfica) + regla de subir peso.
 5. Parser de importación + `inferDates` + pantalla de vista previa.
 6. Ajustes (ejercicios, grupos, plan, incrementos) + respaldo JSON.
-7. `eas.json` perfil `preview` (apk) + script de build con versión en el nombre.
+7. Build del APK con Docker (`build.ps1`, `docker/`) + `npm run bump` para subir versión; APK con versión en el nombre.
 
 ## Verificación
-- Jest: `importNotes` y `inferDates` con `docs/notas-block.txt` (23 sesiones, fechas exactas de arriba, `Sumo 12.5` con nota "eran 15", `Péndulo sin peso` sin peso, `Gym` ignorado); `progression` (2 sesiones iguales → sugiere subir con el incremento de la máquina).
+- Jest: `importNotes` y `inferDates` con `docs/notas-block.txt` (19 sesiones, fechas exactas de arriba, `Sumo 12.5` con nota "eran 15", `Péndulo sin peso` sin peso, `Gym` ignorado); `progression` (2 sesiones iguales → sugiere subir con el incremento de la máquina).
 - Expo Go en el celular: onboarding, importar notas, revisar Hoy un lunes (Abductores, Sumo, Prensa, Extensión… con últimos pesos) y un sábado (Descanso + elegir rutina).
 - Registrar una sesión, verla en Historial y en la gráfica de Progreso.
 - Temporizador con pantalla bloqueada.
 - Exportar respaldo, borrar datos, restaurar.
-- Generar APK, comprobar que se guarda como `builds/gymbro-v1.0.0.apk` e instalarlo.
+- Generar APK, comprobar que se guarda como `builds/gymbestie-v1.0.0.apk` e instalarlo.

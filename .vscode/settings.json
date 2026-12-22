@@ -1,0 +1,27 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#396020",
+        "activityBar.foreground": "#ffffff",
+        "activityBar.activeBackground": "#579231",
+        "activityBar.inactiveForeground": "#e6f4dd",
+        "activityBar.activeBorder": "#b9dfa0",
+        "activityBarBadge.background": "#9cd279",
+        "activityBarBadge.foreground": "#ffffff",
+        "titleBar.activeBackground": "#1e3211",
+        "titleBar.activeForeground": "#ffffff",
+        "titleBar.inactiveBackground": "#0c1306",
+        "titleBar.inactiveForeground": "#b9dfa0",
+        "statusBar.background": "#396020",
+        "statusBar.foreground": "#ffffff",
+        "statusBar.debuggingBackground": "#206027",
+        "statusBar.debuggingForeground": "#ffffff",
+        "statusBarItem.hoverBackground": "#5b9933",
+        "sideBar.background": "#2a3423",
+        "sideBar.foreground": "#f1f9ec",
+        "sideBar.border": "#17270d",
+        "sideBarTitle.foreground": "#ffffff",
+        "sideBarSectionHeader.background": "#2e4d1a",
+        "sideBarSectionHeader.foreground": "#f1f9ec"
+    },
+    "colorbar.currentColor": "auto:gymbro-app"
+}
