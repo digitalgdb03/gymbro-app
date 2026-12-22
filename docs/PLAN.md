@@ -11,7 +11,7 @@ Objetivo: app Android nativa, datos solo en el celular, que al abrirla diga **qu
 - **Expo (React Native) + TypeScript**, **expo-router** (tabs), **expo-sqlite** (BD local), **react-native-gifted-charts** (gráficas), **expo-file-system + expo-sharing + expo-document-picker** (respaldo JSON), **expo-notifications / expo-haptics / expo-av** (temporizador).
 - Desarrollo: `npx expo start` + Expo Go, o `npx expo run:android`.
 - APK: `eas build -p android --profile preview` (buildType `apk`).
-- Nombre visible **GymBro**, package `com.gymbro.app`. Carpeta `d:\Development\Personal\gymbroapp`.
+- Nombre visible **GymBro**, package `com.gymbro.app`. Carpeta `d:\Development\Personal\gymbro-app`.
 - **Versionado**: `version` (semver) + `android.versionCode` incremental en `app.json`. Cada APK se guarda como `builds/gymbro-vX.Y.Z.apk` (script `npm run build:apk` que compila y renombra); nunca se sobrescriben APKs anteriores. `builds/` ignorada en git.
 
 ## Decisiones
@@ -71,7 +71,7 @@ Objetivo: app Android nativa, datos solo en el celular, que al abrirla diga **qu
 
 ## Estructura
 ```
-gymbroapp/
+gymbro-app/
   app/_layout.tsx
   app/(tabs)/index.tsx        # Hoy
   app/(tabs)/history.tsx
